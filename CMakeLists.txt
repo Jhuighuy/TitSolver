@@ -9,7 +9,7 @@ cmake_minimum_required(VERSION 3.20..3.27)
 
 # Read the version from vcpkg manifest and setup the project.
 file(READ "${CMAKE_SOURCE_DIR}/vcpkg.json" VCPKG_MANIFEST)
-string(JSON TIT_VERSION GET "${VCPKG_MANIFEST}" "version-string")
+string(JSON TIT_VERSION GET "${VCPKG_MANIFEST}" "version-semver")
 project(tit VERSION "${TIT_VERSION}" LANGUAGES CXX)
 
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

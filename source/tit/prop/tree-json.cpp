@@ -9,8 +9,7 @@
 #include <string_view>
 #include <utility>
 
-#include <nlohmann/json.hpp> // NOLINT(misc-include-cleaner)
-#include <nlohmann/json_fwd.hpp>
+#include <nlohmann/json.hpp>
 
 #include "tit/core/exception.hpp"
 #include "tit/core/float.hpp"

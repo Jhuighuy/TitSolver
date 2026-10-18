@@ -38,7 +38,7 @@ public:
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
   /// Base Highway register.
-  Base base; // NOLINT(*-non-private-member-variables-in-classes)
+  Base base;
 
   /// Construct SIMD register mask from the Highway register.
   [[gnu::always_inline]]

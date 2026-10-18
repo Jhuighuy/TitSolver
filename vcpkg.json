@@ -1,21 +1,21 @@
 {
   "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
-  "version-string": "0.1.0",
+  "version-semver": "0.1.0",
   "dependencies": [
-    "assimp",
-    "cpptrace",
-    "doctest",
-    "gcem",
+    { "name": "assimp" },
+    { "name": "cpptrace" },
+    { "name": "doctest" },
+    { "name": "gcem" },
     { "name": "hdf5", "default-features": false },
     { "name": "highfive", "default-features": false },
     { "name": "highway", "features": ["contrib"] },
-    "mimalloc",
-    "nlohmann-json",
-    "node-addon-api",
-    "sqlite3",
+    { "name": "mimalloc" },
+    { "name": "nlohmann-json" },
+    { "name": "node-addon-api" },
+    { "name": "sqlite3" },
     { "name": "symengine", "default-features": false },
-    "tbb",
-    "tinyxml2",
-    "zstd"
+    { "name": "tbb" },
+    { "name": "tinyxml2" },
+    { "name": "zstd" }
   ]
 }
