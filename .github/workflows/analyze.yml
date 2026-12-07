@@ -84,7 +84,7 @@ jobs:
         with:
           args: >
             --define "sonar.cfamily.experimental.cpp26.enabled=true"
-            --define "sonar.cfamily.compile-commands=./output/cmake_output/${{ matrix.configuration }}/compile_commands.json"
+            --define "sonar.cfamily.compile-commands=./output/${{ matrix.configuration }}/cmake_output/compile_commands.json"
             --define "sonar.coverageReportPaths=${{ env.SONAR_REPORT }}"
 
       - name: Run CodeQL

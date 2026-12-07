@@ -14,11 +14,6 @@ project(tit VERSION "${TIT_VERSION}" LANGUAGES CXX)
 
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-# Export compile commands for the IDEs and analysis tools.
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
-
-# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
 # Some of the third-party libraries are not configured for the modern CMake.
 # We have to drop the minimum required version to make them work.
 set(CMAKE_POLICY_VERSION_MINIMUM 3.10)
