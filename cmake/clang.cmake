@@ -264,12 +264,10 @@ function(write_compile_flags TARGET)
   set(FLAGS_SYMLINK "${TARGET_SOURCE_DIR}/compile_flags.txt")
   add_custom_command(
     COMMENT "Writing compile flags for target ${TARGET}"
-    OUTPUT "${FLAGS_FILE}" "${FLAGS_SYMLINK}"
+    OUTPUT "${FLAGS_FILE}"
     COMMAND
       "${CMAKE_COMMAND}" -E echo ${TARGET_COMPILE_OPTIONS} |
       "${XARGS_EXE}" -n 1 > "${FLAGS_FILE}"
-    COMMAND
-      "${CMAKE_COMMAND}" -E create_symlink "${FLAGS_FILE}" "${FLAGS_SYMLINK}"
     COMMAND_EXPAND_LISTS # Needed for generator expressions to work.
     VERBATIM
   )
@@ -277,7 +275,7 @@ function(write_compile_flags TARGET)
   # Create a custom target that should "build" once the file is written.
   add_custom_target("${TARGET}_compile_flags"
     ALL
-    DEPENDS "${TARGET}" "${FLAGS_FILE}" "${FLAGS_SYMLINK}"
+    DEPENDS "${TARGET}" "${FLAGS_FILE}"
   )
 endfunction()
 

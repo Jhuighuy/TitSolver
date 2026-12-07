@@ -30,6 +30,11 @@
   "[typescriptreact]": {
     "editor.defaultFormatter": "oxc.oxc-vscode"
   },
+  "clangd.arguments": [
+    "--background-index",
+    "--clang-tidy",
+    "--compile-commands-dir=${workspaceFolder}/output/Last/cmake_output"
+  ],
   "cmake.configureOnOpen": false,
   "tailwindCSS.classFunctions": ["cn", "clsx", "cva"],
   "editor.formatOnSave": true,
@@ -44,7 +49,6 @@
     "**/.astro": true,
     "**/.cache": true,
     "**/.vite": true,
-    "**/compile_flags.txt": true,
     "**/dist": true,
     "**/native": true,
     "**/node_modules/**": true,
@@ -55,7 +59,6 @@
     "**/.astro/**": true,
     "**/.cache/**": true,
     "**/.vite/**": true,
-    "**/compile_flags.txt": true,
     "**/dist/**": true,
     "**/native/**": true,
     "**/node_modules/**": true,

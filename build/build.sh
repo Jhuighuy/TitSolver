@@ -10,8 +10,6 @@
 
 SOURCE_DIR=$(cd "$(dirname "$0")/.." && pwd)
 OUTPUT_DIR="$SOURCE_DIR/output"
-BINARY_DIR="$OUTPUT_DIR/cmake_output"
-INSTALL_DIR="$OUTPUT_DIR/TIT_ROOT"
 
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -201,9 +199,26 @@ configure() {
 	export CXX
 
 	# Setup the build directory.
-	BUILD_DIR="$BINARY_DIR/$CONFIG"
+	BUILD_DIR="$OUTPUT_DIR/$CONFIG"
 	if ! mkdir -p "$BUILD_DIR" >/dev/null 2>&1; then
 		echo "${RED}Failed to create build directory: '$BUILD_DIR'.${RESET}"
+		exit 1
+	fi
+
+	# Symlink the build directory.
+	local LAST_BUILD_DIR="$OUTPUT_DIR/Last"
+	if [ -L "$LAST_BUILD_DIR" ]; then
+		rm "$LAST_BUILD_DIR"
+	fi
+	if ! ln -s "$BUILD_DIR" "$LAST_BUILD_DIR"; then
+		echo "${RED}Failed to create symlink for the last build directory: '$LAST_BUILD_DIR'.${RESET}"
+		exit 1
+	fi
+
+	# Setup the binary directory.
+	BINARY_DIR="$BUILD_DIR/cmake_output"
+	if ! mkdir -p "$BINARY_DIR" >/dev/null 2>&1; then
+		echo "${RED}Failed to create binary directory: '$BINARY_DIR'.${RESET}"
 		exit 1
 	fi
 
@@ -212,7 +227,7 @@ configure() {
 
 	# Setup the source and build directories.
 	CMAKE_ARGS+=("-S" "$SOURCE_DIR")
-	CMAKE_ARGS+=("-B" "$BUILD_DIR")
+	CMAKE_ARGS+=("-B" "$BINARY_DIR")
 
 	# Setup the build configuration.
 	CMAKE_ARGS+=("-D" "CMAKE_BUILD_TYPE=$CONFIG")
@@ -257,7 +272,7 @@ build() {
 	local CMAKE_ARGS=("cmake")
 
 	# Setup the build directory.
-	CMAKE_ARGS+=("--build" "$BUILD_DIR")
+	CMAKE_ARGS+=("--build" "$BINARY_DIR")
 
 	# Setup the build configuration.
 	CMAKE_ARGS+=("--config" "$CONFIG")
@@ -283,9 +298,10 @@ install() {
 	local CMAKE_ARGS=("cmake")
 
 	# Setup the build directory.
-	CMAKE_ARGS+=("--install" "$BUILD_DIR")
+	CMAKE_ARGS+=("--install" "$BINARY_DIR")
 
 	# Setup the installation directory.
+	INSTALL_DIR="$BUILD_DIR/TIT_ROOT"
 	CMAKE_ARGS+=("--prefix" "$INSTALL_DIR")
 
 	# Run CMake.
@@ -299,7 +315,7 @@ test() {
 
 	# Setup the the test output directory.
 	# This variable should be available for test driver script.
-	export TEST_OUTPUT_DIR="$OUTPUT_DIR/test_output"
+	export TEST_OUTPUT_DIR="$BUILD_DIR/test_output"
 	if ! rm -rf "$TEST_OUTPUT_DIR" >/dev/null 2>&1; then
 		echo "${RED}Failed to clean test output directory: '$TEST_OUTPUT_DIR'.${RESET}"
 		exit 1
@@ -318,7 +334,7 @@ test() {
 	CTEST_ARGS+=("--parallel" "$JOBS")
 
 	# Setup the test directory.
-	CTEST_ARGS+=("--test-dir" "$BUILD_DIR/tests")
+	CTEST_ARGS+=("--test-dir" "$BINARY_DIR/tests")
 
 	# Toggle long tests.
 	[ "$LONG_TESTS" = false ] && CTEST_ARGS+=("--exclude-regex" "\[long\]")
