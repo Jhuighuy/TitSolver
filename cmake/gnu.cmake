@@ -69,7 +69,7 @@ endif()
 # Define common optimization options.
 set(GNU_OPTIMIZE_OPTIONS
   # Enable aggressive optimization levels.
-  -Ofast
+  -O3
   # Enable aggressive floating-point expression contraction.
   -ffp-contract=fast
 )
