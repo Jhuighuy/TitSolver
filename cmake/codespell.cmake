@@ -37,6 +37,7 @@ function(check_spelling)
     COMMAND
       "${CODESPELL_EXE}"
         --ignore-words="${CMAKE_SOURCE_DIR}/cmake/codespell.txt"
+        --skip="**/package-lock.json"
         --check-filenames
         ${GIT_INDEXED_FILES}
     COMMAND

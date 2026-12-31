@@ -48,21 +48,21 @@
   "files.exclude": {
     "**/.astro": true,
     "**/.cache": true,
+    "**/.claude": true,
     "**/.vite": true,
     "**/dist": true,
     "**/native": true,
     "**/node_modules/**": true,
-    "**/package-lock.json": true,
     "output": true
   },
   "files.watcherExclude": {
     "**/.astro/**": true,
     "**/.cache/**": true,
+    "**/.claude/**": true,
     "**/.vite/**": true,
     "**/dist/**": true,
     "**/native/**": true,
     "**/node_modules/**": true,
-    "**/package-lock.json": true,
     "output/**": true
   },
   "files.associations": {
